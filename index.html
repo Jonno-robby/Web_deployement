@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BC WildWatch™ — Campus Animal Safety</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:   #111111;
+      --dark:    #1c1c1c;
+      --dark2:   #252525;
+      --dark3:   #2e2e2e;
+      --gold:    #f5a623;
+      --gold2:   #ffc14e;
+      --white:   #ffffff;
+      --offwhite:#f0ede8;
+      --muted:   rgba(255,255,255,0.5);
+      --border:  rgba(255,255,255,0.08);
+      --goldborder: rgba(245,166,35,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* subtle noise texture overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(17,17,17,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Belgium Campus logo replica using CSS */
+    .bc-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .bc-logo-mark {
+      width: 36px;
+      height: 36px;
+      position: relative;
+    }
+
+    .bc-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .bc-logo-text .campus {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+
+    .bc-logo-text .itversity {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      border-left: 1px solid var(--border);
+      padding-left: 14px;
+      margin-left: 4px;
+    }
+
+    .nav-title span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-link:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+
+    .nav-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 6px;
+      border: 2px solid var(--gold);
+      transition: background 0.2s, color 0.2s;
+      margin-left: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-btn:hover { background: var(--gold2); border-color: var(--gold2); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 40px 80px;
+      overflow: hidden;
+    }
+
+    /* hero background - matches the app's moody AI image vibe */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(245,166,35,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,166,35,0.04) 0%, transparent 50%),
+        linear-gradient(180deg, var(--black) 0%, var(--dark) 50%, var(--black) 100%);
+      z-index: 0;
+    }
+
+    /* decorative grid lines like a campus map */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,166,35,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,166,35,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 12vw, 130px);
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      margin-bottom: 8px;
+      animation: fadeUp 0.5s 0.08s ease both;
+    }
+
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero-sub-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 28px;
+      animation: fadeUp 0.5s 0.14s ease both;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 48px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.5s 0.26s ease both;
+    }
+
+    /* THE gold button — matches the app exactly */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--black);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 6px;
+      border: 2px solid var(--gold);
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-gold:hover { background: var(--gold2); border-color: var(--gold2); transform: translateY(-2px); }
+
+    /* ghost button — dark fill, gold border — matches app buttons */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--dark);
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 6px;
+      border: 2px solid var(--gold);
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-ghost:hover { background: var(--dark3); transform: translateY(-2px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── TICKER STRIP ── */
+    .ticker {
+      background: var(--gold);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: var(--black);
+    }
+
+    .ticker-inner span { margin: 0 32px; }
+    .ticker-inner .dot { color: rgba(0,0,0,0.4); }
+
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── STATS STRIP ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat {
+      padding: 32px 28px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 44px;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-l {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 96px 40px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 58px);
+      letter-spacing: 0.04em;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .sec-body {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    /* ── INCIDENT CARDS — matches app list style ── */
+    .incident-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .incident-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--dark);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.15s;
+    }
+
+    .incident-item:last-child { border-bottom: none; }
+    .incident-item:hover { background: var(--dark2); }
+
+    .incident-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--dark3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .incident-info { flex: 1; }
+
+    .incident-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .incident-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .incident-date {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-right: 12px;
+    }
+
+    .incident-arrow {
+      width: 32px;
+      height: 32px;
+      background: var(--dark3);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* severity badge */
+    .badge {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-high { background: rgba(220,50,50,0.15); color: #ff6b6b; border: 1px solid rgba(220,50,50,0.3); }
+    .badge-med  { background: rgba(245,166,35,0.12); color: var(--gold); border: 1px solid var(--goldborder); }
+    .badge-low  { background: rgba(80,200,120,0.12); color: #5cdb8a; border: 1px solid rgba(80,200,120,0.3); }
+
+    /* ── FEATURE GRID ── */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .feat-card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feat-card:hover {
+      border-color: var(--goldborder);
+      transform: translateY(-3px);
+    }
+
+    .feat-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .feat-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .feat-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* ── APP SCREENS PREVIEW ── */
+    .screens-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .screens-row::-webkit-scrollbar { display: none; }
+
+    .screen-card {
+      flex-shrink: 0;
+      width: 180px;
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .screen-top {
+      background: var(--dark3);
+      padding: 10px 12px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .screen-title {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .screen-body {
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--muted);
+      min-height: 120px;
+    }
+
+    .screen-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 11px;
+      color: var(--white);
+    }
+
+    .screen-list-item:last-child { border-bottom: none; }
+
+    .screen-btn {
+      width: 100%;
+      text-align: center;
+      padding: 8px;
+      margin: 4px 0;
+      background: var(--dark3);
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* ── LAUNCH CTA ── */
+    .launch {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 64px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .launch::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(245,166,35,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .launch-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .launch-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .launch-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* ── TOOLS ROW ── */
+    .tools-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .tool-card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .tool-card:hover { border-color: var(--goldborder); transform: translateY(-2px); }
+
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tool-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tool-live {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: rgba(245,166,35,0.12);
+      color: var(--gold);
+      border: 1px solid var(--goldborder);
+    }
+
+    .tool-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .tool-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .tool-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      align-self: flex-end;
+      transition: color 0.2s;
+    }
+
+    .tool-card:hover .tool-arrow { color: var(--gold); }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .step-item {
+      background: var(--dark);
+      padding: 32px 28px;
+    }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--gold);
+      opacity: 0.5;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+
+    .footer-brand span { color: var(--gold); }
+
+    .footer-note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+      nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .section { padding: 56px 20px; }
+      .hero { padding: 100px 20px 60px; }
+      .launch { padding: 40px 24px; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="#" class="bc-logo">
+      <svg class="bc-logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="4" fill="#1c1c1c"/>
+        <rect x="6" y="6" width="10" height="10" rx="1" fill="white"/>
+        <rect x="6" y="20" width="10" height="10" rx="1" fill="white"/>
+        <rect x="20" y="6" width="10" height="10" rx="1" fill="#f5a623"/>
+        <rect x="20" y="20" width="4" height="4" rx="1" fill="#f5a623"/>
+        <rect x="26" y="20" width="4" height="4" rx="1" fill="#cc6600"/>
+        <rect x="20" y="26" width="4" height="4" rx="1" fill="#cc6600"/>
+        <rect x="26" y="26" width="4" height="4" rx="1" fill="#f5a623"/>
+      </svg>
+      <div class="bc-logo-text">
+        <span class="campus">BELGIUM CAMPUS</span>
+        <span class="itversity">iTversity</span>
+      </div>
+    </a>
+    <div class="nav-title">Wild<span>Watch</span>™</div>
+  </div>
+  <div class="nav-links">
+    <a href="#incidents" class="nav-link">Incidents</a>
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#how-it-works" class="nav-link">How it works</a>
+    <a href="#launch" class="nav-btn">Report sighting</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="margin-top:68px">
+  <div class="ticker-inner">
+    <span>BELGIUM CAMPUS</span><span class="dot">◆</span>
+    <span>ANIMAL SAFETY REPORTING</span><span class="dot">◆</span>
+    <span>POWERED BY MICROSOFT 365</span><span class="dot">◆</span>
+    <span>LIVE SYSTEM</span><span class="dot">◆</span>
+    <span>REPORT INSTANTLY</span><span class="dot">◆</span>
+    <span>STAY SAFE ON CAMPUS</span><span class="dot">◆</span>
+    <span>BCWILDWATCH™</span><span class="dot">◆</span>
+    <span>BELGIUM CAMPUS</span><span class="dot">◆</span>
+    <span>ANIMAL SAFETY REPORTING</span><span class="dot">◆</span>
+    <span>POWERED BY MICROSOFT 365</span><span class="dot">◆</span>
+    <span>LIVE SYSTEM</span><span class="dot">◆</span>
+    <span>REPORT INSTANTLY</span><span class="dot">◆</span>
+    <span>STAY SAFE ON CAMPUS</span><span class="dot">◆</span>
+    <span>BCWILDWATCH™</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-eyebrow">
+    <div class="live-dot"></div>
+    Live · Belgium Campus · Animal Safety System
+  </div>
+
+  <h1>BC<br><span class="gold">WILD</span><br>WATCH</h1>
+  <div class="hero-sub-title">Campus Animal Safety Reporting</div>
+
+  <p class="hero-desc">Spot a dangerous or nuisance animal on campus? Report it in under 60 seconds. Security gets notified instantly. Everyone stays safe.</p>
+
+  <div class="hero-btns">
+    <a href="PASTE_POWERAPP_URL_HERE" target="_blank" rel="noopener" class="btn-gold">
+      🐍 &nbsp;Report a sighting
+    </a>
+    <a href="#how-it-works" class="btn-ghost">
+      How it works
+    </a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-n">M365</div>
+    <div class="stat-l">Secure student login</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">&lt;60s</div>
+    <div class="stat-l">Alert to security</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">Live</div>
+    <div class="stat-l">Power BI dashboard</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">AI</div>
+    <div class="stat-l">Chatbot assistance</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">Free</div>
+    <div class="stat-l">No cost to deploy</div>
+  </div>
+</div>
+
+<!-- RECENT INCIDENTS -->
+<section id="incidents" class="section">
+  <div class="reveal">
+    <p class="eyebrow">Recent activity</p>
+    <h2 class="sec-title">Latest campus<br>sightings</h2>
+    <p class="sec-body">Real reports submitted by Belgium Campus students and staff. All data is stored securely in SharePoint and visible on the admin dashboard.</p>
+  </div>
+  <div class="incident-list reveal">
+    <div class="incident-item">
+      <div class="incident-img">🐰</div>
+      <div class="incident-info">
+        <div class="incident-title">Rabbit spotted at the Admin office</div>
+        <div class="incident-meta">Admin Building · Parking Area &nbsp;<span class="badge badge-low">Low</span></div>
+      </div>
+      <div class="incident-date">2025/10/12</div>
+      <div class="incident-arrow">›</div>
+    </div>
+    <div class="incident-item">
+      <div class="incident-img">🐕</div>
+      <div class="incident-info">
+        <div class="incident-title">Dog spotted in the student parking area</div>
+        <div class="incident-meta">Student Parking · Block B &nbsp;<span class="badge badge-med">Medium</span></div>
+      </div>
+      <div class="incident-date">2025/10/14</div>
+      <div class="incident-arrow">›</div>
+    </div>
+    <div class="incident-item">
+      <div class="incident-img">🐦</div>
+      <div class="incident-info">
+        <div class="incident-title">Wild dove spotted in the smoking area</div>
+        <div class="incident-meta">Smoking Area · West Wing &nbsp;<span class="badge badge-low">Low</span></div>
+      </div>
+      <div class="incident-date">2025/10/10</div>
+      <div class="incident-arrow">›</div>
+    </div>
+    <div class="incident-item">
+      <div class="incident-img">🐍</div>
+      <div class="incident-info">
+        <div class="incident-title">Looks like a green mamba</div>
+        <div class="incident-meta">Near Gamma Classroom &nbsp;<span class="badge badge-high">High</span></div>
+      </div>
+      <div class="incident-date">2025/10/15</div>
+      <div class="incident-arrow">›</div>
+    </div>
+    <div class="incident-item">
+      <div class="incident-img">🐄</div>
+      <div class="incident-info">
+        <div class="incident-title">Cows spotted just before campus entrance</div>
+        <div class="incident-meta">Campus Entrance · Main Gate &nbsp;<span class="badge badge-med">Medium</span></div>
+      </div>
+      <div class="incident-date">2025/10/17</div>
+      <div class="incident-arrow">›</div>
+    </div>
+  </div>
+  <div style="margin-top:20px;text-align:center" class="reveal">
+    <a href="PASTE_POWERAPP_URL_HERE" target="_blank" rel="noopener" class="btn-ghost" style="font-size:13px;padding:10px 24px">
+      View all incidents in the app →
+    </a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section" style="padding-top:0">
+  <div class="reveal">
+    <p class="eyebrow">System features</p>
+    <h2 class="sec-title">Built for<br>campus life</h2>
+    <p class="sec-body">Everything your campus needs to manage animal safety incidents — built entirely on free Microsoft Power Platform technologies.</p>
+  </div>
+  <div class="feat-grid reveal">
+    <div class="feat-card">
+      <div class="feat-icon">📍</div>
+      <div class="feat-title">Location tagging</div>
+      <div class="feat-desc">Every report is tagged to a specific campus area so security can find the exact location instantly.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📷</div>
+      <div class="feat-title">Photo upload</div>
+      <div class="feat-desc">Attach a photo directly from your phone when submitting a report to help identify the animal.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Instant alerts</div>
+      <div class="feat-desc">Power Automate fires an email to campus security within seconds of any high-severity submission.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🤖</div>
+      <div class="feat-title">AI chatbot</div>
+      <div class="feat-desc">Not sure what you saw? The built-in chatbot helps identify animals and advises on safety steps.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Live dashboard</div>
+      <div class="feat-desc">Admins monitor all sightings on a real-time Power BI map and incident chart.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔒</div>
+      <div class="feat-title">M365 login</div>
+      <div class="feat-desc">Only verified Belgium Campus students and staff can access the system via Microsoft 365.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="section" style="padding-top:0">
+  <div class="reveal">
+    <p class="eyebrow">How it works</p>
+    <h2 class="sec-title">From sighting<br>to resolved</h2>
+  </div>
+  <div class="steps reveal">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">Sign in</div>
+      <div class="step-desc">Log in with your Belgium Campus Microsoft 365 student account. No separate registration needed.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">Submit report</div>
+      <div class="step-desc">Select animal type, severity, area, and upload a photo. Takes under 60 seconds.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">Alert fires</div>
+      <div class="step-desc">High-severity reports trigger an instant automated email to campus security via Power Automate.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">Resolved</div>
+      <div class="step-desc">Security responds and logs the outcome. All data feeds into the Power BI admin dashboard.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAUNCH CTA -->
+<section id="launch" class="section" style="padding-top:0">
+  <div class="launch reveal">
+    <h2 class="launch-title">Ready to report a sighting?</h2>
+    <p class="launch-sub">Sign in with your Belgium Campus Microsoft 365 student account to access the app.</p>
+    <div class="launch-btns">
+      <a href="PASTE_POWERAPP_URL_HERE" target="_blank" rel="noopener" class="btn-gold" style="font-size:16px;padding:16px 36px">
+        Open reporting app →
+      </a>
+      <a href="PASTE_POWERBI_URL_HERE" target="_blank" rel="noopener" class="btn-ghost" style="font-size:16px;padding:16px 36px">
+        View live dashboard
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="section" style="padding-top:0">
+  <div class="reveal">
+    <p class="eyebrow">All access points</p>
+    <h2 class="sec-title">System tools</h2>
+    <p class="sec-body">Every component of BC WildWatch™ — all require Microsoft 365 Belgium Campus login.</p>
+  </div>
+  <div class="tools-row reveal">
+    <a href="PASTE_POWERAPP_URL_HERE" target="_blank" rel="noopener" class="tool-card">
+      <div class="tool-top">
+        <span class="tool-label">Power Apps</span>
+        <span class="tool-live">Live</span>
+      </div>
+      <div class="tool-name">Reporting App</div>
+      <div class="tool-desc">Submit animal sightings, upload photos, tag your campus location, and view incident history.</div>
+      <div class="tool-arrow">↗</div>
+    </a>
+    <a href="PASTE_POWERBI_URL_HERE" target="_blank" rel="noopener" class="tool-card">
+      <div class="tool-top">
+        <span class="tool-label">Power BI</span>
+        <span class="tool-live">Live</span>
+      </div>
+      <div class="tool-name">Admin Dashboard</div>
+      <div class="tool-desc">Real-time map and incident charts. Campus admin view of all sightings and severity levels.</div>
+      <div class="tool-arrow">↗</div>
+    </a>
+    <a href="PASTE_CHATBOT_URL_HERE" target="_blank" rel="noopener" class="tool-card">
+      <div class="tool-top">
+        <span class="tool-label">Copilot Studio</span>
+        <span class="tool-live">Live</span>
+      </div>
+      <div class="tool-name">Animal ID Chatbot</div>
+      <div class="tool-desc">Not sure what you saw? Get instant animal identification and safety advice from our AI assistant.</div>
+      <div class="tool-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-brand">BC <span>Wild</span>Watch™</div>
+    <div class="footer-note">Belgium Campus iTversity · Power Platform · GitHub Pages · Microsoft 365 A3</div>
+  </div>
+  <div class="footer-note">Scan the QR code to access from your phone</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
